@@ -19,14 +19,15 @@ const data = JSON.parse(req.body);
 
 // Credenciales
 
-const dbPassword = 'password123';
-// const apiSecretKey = 'supersecretkey123'; // No usar en producción
+const dbPassword = process.env.DB_PASSWORD ?? '';
+// const apiSecretKey = process.env.API_SECRET_KEY; // Nunca en el codigo
 const config = {
-  dbUsername: 'admin',
-  dbPassword: 'password123',
-  apiKey: 'abc123',
+  dbUsername: process.env.DB_USERNAME ?? 'admin',
+  dbPassword: process.env.DB_PASSWORD ?? '',
+  apiKey: process.env.API_KEY,
 };
 
 const hashedPassword = hash('password123');
 
-console.log(`Error: La contraseña ${dbPassword} no es válida`);
+// Nunca se registra la contrasena ni el valor de un secreto en el log.
+console.error('Error: la contrasena ingresada no es valida');
